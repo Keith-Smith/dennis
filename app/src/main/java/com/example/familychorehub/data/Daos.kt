@@ -1,6 +1,7 @@
 package com.example.familychorehub.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -98,4 +99,37 @@ interface SettingsDao {
 
     @Update
     suspend fun updateSettings(settings: FamilySettingsEntity)
+}
+
+@Dao
+interface DennisDao {
+    @Query("SELECT * FROM mode_check_ins ORDER BY timestamp DESC LIMIT 1")
+    fun getLatestModeCheckIn(): Flow<ModeCheckInEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertModeCheckIn(checkIn: ModeCheckInEntity)
+
+    @Query("SELECT * FROM cash_tags ORDER BY timestamp DESC")
+    fun getAllCashTags(): Flow<List<CashTagEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCashTag(tag: CashTagEntity)
+
+    @Query("DELETE FROM cash_tags WHERE id = :id")
+    suspend fun deleteCashTag(id: Long)
+
+    @Query("SELECT * FROM safe_meals ORDER BY id ASC")
+    fun getAllSafeMeals(): Flow<List<SafeMealEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSafeMeals(meals: List<SafeMealEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSafeMeal(meal: SafeMealEntity)
+
+    @Query("UPDATE safe_meals SET isPickedTonight = CASE WHEN id = :mealId THEN 1 ELSE 0 END, lastServedAt = CASE WHEN id = :mealId THEN :servedAt ELSE lastServedAt END")
+    suspend fun pickMealForTonight(mealId: Long, servedAt: Long)
+
+    @Query("DELETE FROM safe_meals WHERE id = :id")
+    suspend fun deleteSafeMeal(id: Long)
 }

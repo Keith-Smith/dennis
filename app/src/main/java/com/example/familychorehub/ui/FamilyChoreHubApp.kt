@@ -1,6 +1,5 @@
 package com.example.familychorehub.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -9,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.familychorehub.theme.HearthBackground
+import com.example.familychorehub.ui.components.DennisSpaceSwitcher
 import com.example.familychorehub.ui.components.HearthBottomNavBar
 import com.example.familychorehub.ui.screens.*
 
@@ -16,7 +16,10 @@ import com.example.familychorehub.ui.screens.*
 fun FamilyChoreHubApp(
     viewModel: FamilyChoreViewModel = viewModel()
 ) {
+    val activeSpace by viewModel.activeSpace.collectAsState()
     val currentTab by viewModel.currentTab.collectAsState()
+    val sanctumState by viewModel.sanctumUiState.collectAsState()
+    val safeMeals by viewModel.safeMeals.collectAsState()
     val todayState by viewModel.todayUiState.collectAsState()
     val familyState by viewModel.familyUiState.collectAsState()
     val detailState by viewModel.detailUiState.collectAsState()
@@ -25,8 +28,15 @@ fun FamilyChoreHubApp(
     val settings by viewModel.familySettings.collectAsState()
 
     Scaffold(
+        topBar = {
+            DennisSpaceSwitcher(
+                activeSpace = activeSpace,
+                onSpaceSelected = { viewModel.selectSpace(it) }
+            )
+        },
         bottomBar = {
             HearthBottomNavBar(
+                activeSpace = activeSpace,
                 selectedTab = currentTab,
                 onTabSelected = { viewModel.selectTab(it) }
             )
@@ -36,6 +46,29 @@ fun FamilyChoreHubApp(
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when (currentTab) {
+                AppTab.SANCTUM -> {
+                    SanctumScreen(
+                        state = sanctumState,
+                        onSetMode = { mode, note -> viewModel.setOperatingMode(mode, note) },
+                        onAddCashTag = { cents, label, cat, isShock ->
+                            viewModel.addCashTag(cents, label, cat, isShock)
+                        },
+                        onDeleteCashTag = { viewModel.deleteCashTag(it) },
+                        onUpdateWeeklyBudget = { pay, res -> viewModel.updateWeeklyBudget(pay, res) },
+                        onAutoPickDinnerForMode = { viewModel.autoRotateDinnerForMode() }
+                    )
+                }
+                AppTab.MEALS -> {
+                    HearthMealsScreen(
+                        meals = safeMeals,
+                        activeMode = sanctumState.activeMode,
+                        onPickTonight = { viewModel.pickSafeMealForTonight(it) },
+                        onAddSafeMeal = { name, tier, mins, ing ->
+                            viewModel.addSafeMeal(name, tier, mins, ing)
+                        },
+                        onDeleteSafeMeal = { viewModel.deleteSafeMeal(it) }
+                    )
+                }
                 AppTab.TODAY -> {
                     TodaysChoresScreen(
                         state = todayState,

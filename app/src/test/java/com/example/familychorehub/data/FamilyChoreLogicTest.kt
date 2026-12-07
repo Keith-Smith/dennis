@@ -1,5 +1,6 @@
 package com.example.familychorehub.data
 
+import com.example.familychorehub.ui.DennisFloorMath
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -68,5 +69,40 @@ class FamilyChoreLogicTest {
         val percent = (doneCount * 100) / subtasks.size
         assertEquals(2, doneCount)
         assertEquals(50, percent)
+    }
+
+    @Test
+    fun testSafeToSpend_excludesOneTimeShocksAndExpiredTags() {
+        val now = 1_800_000_000_000L
+        val tenDaysAgo = now - (10L * 24L * 60L * 60L * 1000L)
+        val tags = listOf(
+            CashTagEntity(id = 1, amountCents = 2000L, label = "Gas", timestamp = now - 1000L),
+            CashTagEntity(id = 2, amountCents = 4500L, label = "Walmart", timestamp = now - 2000L),
+            CashTagEntity(id = 3, amountCents = 46500L, label = "Water Leak Repair", isOneTimeShock = true, timestamp = now - 3000L),
+            CashTagEntity(id = 4, amountCents = 8000L, label = "Old Water Bill", timestamp = tenDaysAgo)
+        )
+        val weeklyTagged = DennisFloorMath.computeWeeklyTaggedCents(tags, nowMs = now)
+        assertEquals(6500L, weeklyTagged)
+
+        val safeCents = DennisFloorMath.computeSafeToSpendCents(
+            weeklyTakeHomeCents = 65950L,
+            fixedWeeklyReserveCents = 37850L,
+            weeklyTaggedCents = weeklyTagged
+        )
+        assertEquals(21600L, safeCents)
+    }
+
+    @Test
+    fun testPartnerBrief_includesSafeBufferAndPickedMeals() {
+        val tonight = SafeMealEntity(id = 1, name = "Soft Tacos", effortTier = "NORMAL", isPickedTonight = true)
+        val others = listOf(
+            tonight,
+            SafeMealEntity(id = 2, name = "Chicken Nuggets", effortTier = "ZERO_DAY"),
+            SafeMealEntity(id = 3, name = "Cheese Quesadillas", effortTier = "ZERO_DAY")
+        )
+        val brief = DennisFloorMath.buildPartnerBriefDraft(14000L, tonight, others)
+        assertTrue(brief.contains("~$140"))
+        assertTrue(brief.contains("Soft Tacos, Chicken Nuggets, Cheese Quesadillas"))
+        assertTrue(brief.contains("Anything you want me to swap"))
     }
 }

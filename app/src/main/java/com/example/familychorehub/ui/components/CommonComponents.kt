@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.familychorehub.theme.*
+import com.example.familychorehub.ui.AppSpace
 import com.example.familychorehub.ui.AppTab
 
 @Composable
@@ -132,7 +133,77 @@ fun HearthTopBar(
 }
 
 @Composable
+fun DennisSpaceSwitcher(
+    activeSpace: AppSpace,
+    onSpaceSelected: (AppSpace) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(HearthBackground)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column {
+            Text(
+                text = "D.E.N.N.I.S.",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = HearthOnBackground,
+                letterSpacing = 0.8.sp
+            )
+            Text(
+                text = if (activeSpace == AppSpace.SANCTUM) "Sanctum • Sovereign Floor" else "Hearth • Family & Meals",
+                fontSize = 11.sp,
+                color = HearthSecondary
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(16.dp))
+                .background(HearthSurfaceContainer)
+                .padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            SpacePillButton(
+                label = "Sanctum",
+                selected = activeSpace == AppSpace.SANCTUM,
+                onClick = { onSpaceSelected(AppSpace.SANCTUM) }
+            )
+            SpacePillButton(
+                label = "Hearth",
+                selected = activeSpace == AppSpace.HEARTH,
+                onClick = { onSpaceSelected(AppSpace.HEARTH) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun SpacePillButton(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(13.dp))
+            .background(if (selected) HearthPrimary else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (selected) Color.White else HearthOnSurfaceVariant
+        )
+    }
+}
+
+@Composable
 fun HearthBottomNavBar(
+    activeSpace: AppSpace = AppSpace.HEARTH,
     selectedTab: AppTab,
     onTabSelected: (AppTab) -> Unit,
     modifier: Modifier = Modifier
@@ -151,36 +222,57 @@ fun HearthBottomNavBar(
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            NavButton(
-                label = "Today",
-                icon = Icons.Default.CheckCircle,
-                isSelected = selectedTab == AppTab.TODAY,
-                onClick = { onTabSelected(AppTab.TODAY) }
-            )
-            NavButton(
-                label = "Family",
-                icon = Icons.Default.Groups,
-                isSelected = selectedTab == AppTab.FAMILY,
-                onClick = { onTabSelected(AppTab.FAMILY) }
-            )
-            NavButton(
-                label = "Tasks",
-                icon = Icons.Default.FormatListBulleted,
-                isSelected = selectedTab == AppTab.TASK_DETAIL,
-                onClick = { onTabSelected(AppTab.TASK_DETAIL) }
-            )
-            NavButton(
-                label = "Setup",
-                icon = Icons.Default.Tune,
-                isSelected = selectedTab == AppTab.SETUP,
-                onClick = { onTabSelected(AppTab.SETUP) }
-            )
-            NavButton(
-                label = "Settings",
-                icon = Icons.Default.Settings,
-                isSelected = selectedTab == AppTab.SETTINGS,
-                onClick = { onTabSelected(AppTab.SETTINGS) }
-            )
+            if (activeSpace == AppSpace.SANCTUM) {
+                NavButton(
+                    label = "Sanctum",
+                    icon = Icons.Default.Shield,
+                    isSelected = selectedTab == AppTab.SANCTUM,
+                    onClick = { onTabSelected(AppTab.SANCTUM) }
+                )
+                NavButton(
+                    label = "Meals",
+                    icon = Icons.Default.Restaurant,
+                    isSelected = selectedTab == AppTab.MEALS,
+                    onClick = { onTabSelected(AppTab.MEALS) }
+                )
+                NavButton(
+                    label = "Settings",
+                    icon = Icons.Default.Settings,
+                    isSelected = selectedTab == AppTab.SETTINGS,
+                    onClick = { onTabSelected(AppTab.SETTINGS) }
+                )
+            } else {
+                NavButton(
+                    label = "Meals",
+                    icon = Icons.Default.Restaurant,
+                    isSelected = selectedTab == AppTab.MEALS,
+                    onClick = { onTabSelected(AppTab.MEALS) }
+                )
+                NavButton(
+                    label = "Today",
+                    icon = Icons.Default.CheckCircle,
+                    isSelected = selectedTab == AppTab.TODAY,
+                    onClick = { onTabSelected(AppTab.TODAY) }
+                )
+                NavButton(
+                    label = "Family",
+                    icon = Icons.Default.Groups,
+                    isSelected = selectedTab == AppTab.FAMILY,
+                    onClick = { onTabSelected(AppTab.FAMILY) }
+                )
+                NavButton(
+                    label = "Zones",
+                    icon = Icons.Default.Tune,
+                    isSelected = selectedTab == AppTab.SETUP,
+                    onClick = { onTabSelected(AppTab.SETUP) }
+                )
+                NavButton(
+                    label = "Settings",
+                    icon = Icons.Default.Settings,
+                    isSelected = selectedTab == AppTab.SETTINGS,
+                    onClick = { onTabSelected(AppTab.SETTINGS) }
+                )
+            }
         }
     }
 }

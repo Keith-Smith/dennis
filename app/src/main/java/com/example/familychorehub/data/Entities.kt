@@ -74,5 +74,36 @@ data class FamilySettingsEntity(
     val choreResetTime: String = "6:00 AM Daily",
     val quietHours: String = "8:30 PM - 7:00 AM",
     val streakFreezeMonthly: Int = 1,
-    val localDbSizeMb: String = "1.4 MB"
+    val localDbSizeMb: String = "1.4 MB",
+    val weeklyTakeHomeCents: Long = 65950L,
+    val fixedWeeklyReserveCents: Long = 37850L
+)
+
+@Entity(tableName = "mode_check_ins")
+data class ModeCheckInEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val mode: Int, // 1 = Alpha (Zero-Day), 2 = Maintenance, 3 = Architect
+    val note: String = "",
+    val timestamp: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "cash_tags")
+data class CashTagEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val amountCents: Long,
+    val label: String,
+    val category: String = "Cash/Misc",
+    val isOneTimeShock: Boolean = false,
+    val timestamp: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "safe_meals")
+data class SafeMealEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val effortTier: String, // "ZERO_DAY", "NORMAL", "BATCH"
+    val prepMinutes: Int = 15,
+    val ingredientsCsv: String = "",
+    val isPickedTonight: Boolean = false,
+    val lastServedAt: Long? = null
 )

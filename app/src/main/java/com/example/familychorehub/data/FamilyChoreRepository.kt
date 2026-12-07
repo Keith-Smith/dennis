@@ -12,6 +12,7 @@ class FamilyChoreRepository(private val database: AppDatabase) {
     private val familyDao = database.familyDao()
     private val zoneDao = database.zoneDao()
     private val settingsDao = database.settingsDao()
+    private val dennisDao = database.dennisDao()
 
     init {
         CoroutineScope(Dispatchers.IO).launch {
@@ -95,8 +96,65 @@ class FamilyChoreRepository(private val database: AppDatabase) {
             )
             zoneDao.insertZones(initialZones)
 
-            val initialSettings = FamilySettingsEntity()
+            val initialSettings = FamilySettingsEntity(familyName = "The Smith Family Hearth")
             settingsDao.insertSettings(initialSettings)
+        }
+
+        val currentMeals = dennisDao.getAllSafeMeals().first()
+        if (currentMeals.isEmpty()) {
+            val starterSafeMeals = listOf(
+                SafeMealEntity(
+                    name = "Chicken Nuggets, Apple Slices & Pretzels",
+                    effortTier = "ZERO_DAY",
+                    prepMinutes = 8,
+                    ingredientsCsv = "Chicken nuggets, Apples, Mini pretzels, Ketchup/Ranch",
+                    isPickedTonight = true
+                ),
+                SafeMealEntity(
+                    name = "Cheese Quesadillas & Strawberries",
+                    effortTier = "ZERO_DAY",
+                    prepMinutes = 7,
+                    ingredientsCsv = "Flour tortillas, Shredded cheddar/jack, Strawberries"
+                ),
+                SafeMealEntity(
+                    name = "Breakfast-for-Dinner (Eggs, Toast & Banana)",
+                    effortTier = "ZERO_DAY",
+                    prepMinutes = 10,
+                    ingredientsCsv = "Eggs, Bread, Butter, Bananas"
+                ),
+                SafeMealEntity(
+                    name = "Soft Tacos, Mild Cheese & Rice",
+                    effortTier = "NORMAL",
+                    prepMinutes = 20,
+                    ingredientsCsv = "Ground beef or black beans, Soft tortillas, Mild taco seasoning, Shredded cheese, Pouch rice"
+                ),
+                SafeMealEntity(
+                    name = "Butter / Marinara Pasta & Garlic Bread",
+                    effortTier = "NORMAL",
+                    prepMinutes = 18,
+                    ingredientsCsv = "Rotini or penne pasta, Butter, Parmesan, Marinara jar, Frozen garlic toast"
+                ),
+                SafeMealEntity(
+                    name = "Grilled Cheese & Mild Tomato Soup",
+                    effortTier = "NORMAL",
+                    prepMinutes = 15,
+                    ingredientsCsv = "Sliced bread, American/cheddar slices, Butter, Tomato soup can"
+                ),
+                SafeMealEntity(
+                    name = "Slow-Cooker Shredded Chicken Sliders & Corn",
+                    effortTier = "BATCH",
+                    prepMinutes = 15,
+                    ingredientsCsv = "Chicken breasts, Hawaiian rolls, Mild BBQ sauce, Sweet corn"
+                )
+            )
+            dennisDao.insertSafeMeals(starterSafeMeals)
+        }
+
+        val latestMode = dennisDao.getLatestModeCheckIn().first()
+        if (latestMode == null) {
+            dennisDao.insertModeCheckIn(
+                ModeCheckInEntity(mode = 2, note = "Default Maintenance floor active")
+            )
         }
     }
 
@@ -188,5 +246,51 @@ class FamilyChoreRepository(private val database: AppDatabase) {
 
     suspend fun updateSettings(settings: FamilySettingsEntity) {
         settingsDao.updateSettings(settings)
+    }
+
+    fun getLatestModeCheckIn(): Flow<ModeCheckInEntity?> = dennisDao.getLatestModeCheckIn()
+    fun getAllCashTags(): Flow<List<CashTagEntity>> = dennisDao.getAllCashTags()
+    fun getAllSafeMeals(): Flow<List<SafeMealEntity>> = dennisDao.getAllSafeMeals()
+
+    suspend fun recordModeCheckIn(mode: Int, note: String = "") {
+        dennisDao.insertModeCheckIn(
+            ModeCheckInEntity(mode = mode.coerceIn(1, 3), note = note.trim())
+        )
+    }
+
+    suspend fun addCashTag(amountCents: Long, label: String, category: String, isOneTimeShock: Boolean) {
+        if (amountCents <= 0L || label.isBlank()) return
+        dennisDao.insertCashTag(
+            CashTagEntity(
+                amountCents = amountCents,
+                label = label.trim(),
+                category = category,
+                isOneTimeShock = isOneTimeShock
+            )
+        )
+    }
+
+    suspend fun deleteCashTag(id: Long) {
+        dennisDao.deleteCashTag(id)
+    }
+
+    suspend fun pickMealForTonight(mealId: Long) {
+        dennisDao.pickMealForTonight(mealId, System.currentTimeMillis())
+    }
+
+    suspend fun addSafeMeal(name: String, effortTier: String, prepMinutes: Int, ingredientsCsv: String) {
+        if (name.isBlank()) return
+        dennisDao.insertSafeMeal(
+            SafeMealEntity(
+                name = name.trim(),
+                effortTier = effortTier,
+                prepMinutes = prepMinutes.coerceAtLeast(1),
+                ingredientsCsv = ingredientsCsv.trim()
+            )
+        )
+    }
+
+    suspend fun deleteSafeMeal(id: Long) {
+        dennisDao.deleteSafeMeal(id)
     }
 }

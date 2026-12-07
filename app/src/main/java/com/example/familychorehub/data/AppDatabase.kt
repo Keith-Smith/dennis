@@ -11,9 +11,12 @@ import androidx.room.RoomDatabase
         SubTaskEntity::class,
         FamilyMemberEntity::class,
         ChoreZoneEntity::class,
-        FamilySettingsEntity::class
+        FamilySettingsEntity::class,
+        ModeCheckInEntity::class,
+        CashTagEntity::class,
+        SafeMealEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -22,6 +25,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun familyDao(): FamilyDao
     abstract fun zoneDao(): ZoneDao
     abstract fun settingsDao(): SettingsDao
+    abstract fun dennisDao(): DennisDao
 
     companion object {
         @Volatile

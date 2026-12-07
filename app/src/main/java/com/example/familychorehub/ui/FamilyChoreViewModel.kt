@@ -4,11 +4,14 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.familychorehub.data.AppDatabase
+import com.example.familychorehub.data.CashTagEntity
 import com.example.familychorehub.data.ChoreEntity
 import com.example.familychorehub.data.ChoreZoneEntity
 import com.example.familychorehub.data.FamilyChoreRepository
 import com.example.familychorehub.data.FamilyMemberEntity
 import com.example.familychorehub.data.FamilySettingsEntity
+import com.example.familychorehub.data.ModeCheckInEntity
+import com.example.familychorehub.data.SafeMealEntity
 import com.example.familychorehub.data.SubTaskEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,12 +21,68 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+enum class AppSpace {
+    SANCTUM,
+    HEARTH
+}
+
 enum class AppTab {
+    SANCTUM,
+    MEALS,
     TODAY,
     FAMILY,
     TASK_DETAIL,
     SETUP,
     SETTINGS
+}
+
+data class SanctumUiState(
+    val activeMode: Int = 2,
+    val modeTitle: String = "Mode 2 • Maintenance Floor",
+    val modeGuidance: String = "Steady cadence: 1 small order win, 1 family touchpoint, 20m guilt-free rest.",
+    val whyRationale: String = "",
+    val weeklyTakeHomeCents: Long = 65950L,
+    val fixedWeeklyReserveCents: Long = 37850L,
+    val weeklyTaggedCents: Long = 0L,
+    val safeToSpendCents: Long = 28100L,
+    val cashTags: List<CashTagEntity> = emptyList(),
+    val pickedDinner: SafeMealEntity? = null,
+    val partnerBriefDraft: String = ""
+)
+
+object DennisFloorMath {
+    private const val SEVEN_DAYS_MS = 7L * 24L * 60L * 60L * 1000L
+
+    fun computeWeeklyTaggedCents(tags: List<CashTagEntity>, nowMs: Long = System.currentTimeMillis()): Long {
+        val cutoff = nowMs - SEVEN_DAYS_MS
+        return tags
+            .filter { !it.isOneTimeShock && it.timestamp >= cutoff }
+            .sumOf { it.amountCents }
+    }
+
+    fun computeSafeToSpendCents(
+        weeklyTakeHomeCents: Long,
+        fixedWeeklyReserveCents: Long,
+        weeklyTaggedCents: Long
+    ): Long = weeklyTakeHomeCents - fixedWeeklyReserveCents - weeklyTaggedCents
+
+    fun buildPartnerBriefDraft(
+        safeToSpendCents: Long,
+        tonightMeal: SafeMealEntity?,
+        backupMeals: List<SafeMealEntity>
+    ): String {
+        val safeDollars = "%.0f".format(safeToSpendCents / 100.0)
+        val mealNames = buildList {
+            if (tonightMeal != null) add(tonightMeal.name)
+            addAll(backupMeals.filter { it.id != tonightMeal?.id }.take(2).map { it.name })
+        }
+        val dinnerLine = if (mealNames.isEmpty()) {
+            "easy safe dinners queued for the girls"
+        } else {
+            "easy safe dinners queued for the girls (${mealNames.joinToString(", ")})"
+        }
+        return "Hey — mapped out bills and dinners for this week so neither of us has to stress it: fixed bills are reserved, we have ~\$$safeDollars clear wiggle room until Friday's check, and I've got $dinnerLine. Anything you want me to swap before Walmart?"
+    }
 }
 
 data class TodayUiState(
@@ -70,7 +129,10 @@ class FamilyChoreViewModel(application: Application) : AndroidViewModel(applicat
         repository = FamilyChoreRepository(db)
     }
 
-    private val _currentTab = MutableStateFlow(AppTab.TODAY)
+    private val _activeSpace = MutableStateFlow(AppSpace.SANCTUM)
+    val activeSpace: StateFlow<AppSpace> = _activeSpace.asStateFlow()
+
+    private val _currentTab = MutableStateFlow(AppTab.SANCTUM)
     val currentTab: StateFlow<AppTab> = _currentTab.asStateFlow()
 
     private val _routineFilter = MutableStateFlow("All")
@@ -106,6 +168,63 @@ class FamilyChoreViewModel(application: Application) : AndroidViewModel(applicat
     val familySettings: StateFlow<FamilySettingsEntity> = repository.getSettings()
         .combine(MutableStateFlow(FamilySettingsEntity())) { s, default -> s ?: default }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), FamilySettingsEntity())
+
+    val latestModeCheckIn: StateFlow<ModeCheckInEntity?> = repository.getLatestModeCheckIn()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val cashTags: StateFlow<List<CashTagEntity>> = repository.getAllCashTags()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val safeMeals: StateFlow<List<SafeMealEntity>> = repository.getAllSafeMeals()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val sanctumUiState: StateFlow<SanctumUiState> = combine(
+        latestModeCheckIn,
+        familySettings,
+        cashTags,
+        safeMeals
+    ) { checkIn, settings, tags, meals ->
+        val mode = checkIn?.mode ?: 2
+        val (title, guidance, why) = when (mode) {
+            1 -> Triple(
+                "Mode 1 • Protocol Alpha (Zero-Day)",
+                "Floor Only: Medications taken • Girls fed & safe • Basic hygiene met. Hitting these three = 100% successful day. Guilt is unauthorized.",
+                "DENNIS is running Protocol Alpha because Mode 1 (Zero-Day) was selected. Non-essential backlog is hidden and Hearth dinner picks default to 5–10 minute Zero-Day safe meals to protect recovery."
+            )
+            3 -> Triple(
+                "Mode 3 • Architect Flow",
+                "High-focus window active. Execute 1 flagship milestone without opening a 3rd project folder; step down before 11:00 PM.",
+                "DENNIS is surfacing full cash-flow telemetry and active milestones while enforcing your WIP cap (1–2 flagships) and late-night burnout guardrail."
+            )
+            else -> Triple(
+                "Mode 2 • Maintenance Rhythm",
+                "Steady Micro-Services: 1 small order step • 15m family/project touchpoint • 20m disconnected rest with zero guilt.",
+                "DENNIS defaults to Mode 2 (Maintenance) so daily cash visibility and tonight's dinner take under 10 seconds without overwhelming executive bandwidth."
+            )
+        }
+        val weeklyTagged = DennisFloorMath.computeWeeklyTaggedCents(tags)
+        val safeCents = DennisFloorMath.computeSafeToSpendCents(
+            settings.weeklyTakeHomeCents,
+            settings.fixedWeeklyReserveCents,
+            weeklyTagged
+        )
+        val picked = meals.firstOrNull { it.isPickedTonight } ?: meals.firstOrNull()
+        val brief = DennisFloorMath.buildPartnerBriefDraft(safeCents, picked, meals)
+
+        SanctumUiState(
+            activeMode = mode,
+            modeTitle = title,
+            modeGuidance = guidance,
+            whyRationale = why,
+            weeklyTakeHomeCents = settings.weeklyTakeHomeCents,
+            fixedWeeklyReserveCents = settings.fixedWeeklyReserveCents,
+            weeklyTaggedCents = weeklyTagged,
+            safeToSpendCents = safeCents,
+            cashTags = tags,
+            pickedDinner = picked,
+            partnerBriefDraft = brief
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SanctumUiState())
 
     val todayUiState: StateFlow<TodayUiState> = combine(
         allChores,
@@ -186,6 +305,84 @@ class FamilyChoreViewModel(application: Application) : AndroidViewModel(applicat
 
     fun selectTab(tab: AppTab) {
         _currentTab.value = tab
+    }
+
+    fun selectSpace(space: AppSpace) {
+        _activeSpace.value = space
+        _currentTab.value = when (space) {
+            AppSpace.SANCTUM -> AppTab.SANCTUM
+            AppSpace.HEARTH -> AppTab.MEALS
+        }
+    }
+
+    fun setOperatingMode(mode: Int, note: String = "") {
+        viewModelScope.launch {
+            repository.recordModeCheckIn(mode, note)
+            if (mode == 1) {
+                val zeroDayMeal = safeMeals.value.firstOrNull { it.effortTier == "ZERO_DAY" }
+                if (zeroDayMeal != null) {
+                    repository.pickMealForTonight(zeroDayMeal.id)
+                }
+            }
+        }
+    }
+
+    fun addCashTag(amountCents: Long, label: String, category: String, isOneTimeShock: Boolean) {
+        viewModelScope.launch {
+            repository.addCashTag(amountCents, label, category, isOneTimeShock)
+        }
+    }
+
+    fun deleteCashTag(id: Long) {
+        viewModelScope.launch {
+            repository.deleteCashTag(id)
+        }
+    }
+
+    fun updateWeeklyBudget(weeklyTakeHomeCents: Long, fixedWeeklyReserveCents: Long) {
+        viewModelScope.launch {
+            val curr = familySettings.value
+            repository.updateSettings(
+                curr.copy(
+                    weeklyTakeHomeCents = weeklyTakeHomeCents,
+                    fixedWeeklyReserveCents = fixedWeeklyReserveCents
+                )
+            )
+        }
+    }
+
+    fun pickSafeMealForTonight(mealId: Long) {
+        viewModelScope.launch {
+            repository.pickMealForTonight(mealId)
+        }
+    }
+
+    fun autoRotateDinnerForMode() {
+        viewModelScope.launch {
+            val meals = safeMeals.value
+            if (meals.isEmpty()) return@launch
+            val mode = latestModeCheckIn.value?.mode ?: 2
+            val pool = if (mode == 1) {
+                meals.filter { it.effortTier == "ZERO_DAY" }.ifEmpty { meals }
+            } else {
+                meals
+            }
+            val currentIdx = pool.indexOfFirst { it.isPickedTonight }
+            val nextMeal = pool[(currentIdx + 1) % pool.size]
+            repository.pickMealForTonight(nextMeal.id)
+        }
+    }
+
+    fun addSafeMeal(name: String, effortTier: String, prepMinutes: Int, ingredientsCsv: String) {
+        viewModelScope.launch {
+            repository.addSafeMeal(name, effortTier, prepMinutes, ingredientsCsv)
+        }
+    }
+
+    fun deleteSafeMeal(id: Long) {
+        viewModelScope.launch {
+            repository.deleteSafeMeal(id)
+        }
     }
 
     fun setRoutineFilter(filter: String) {
