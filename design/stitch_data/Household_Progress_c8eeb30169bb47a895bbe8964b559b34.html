@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#96d691", "surface-tint": "#306b31", "inverse-surface": "#2c3229", "surface-container-high": "#e4eadd", "secondary-fixed": "#d5e8d0", "on-secondary-fixed": "#101f10", "outline-variant": "#c1c9bb", "background": "#f6fbee", "error": "#ba1a1a", "on-tertiary-container": "#ffcda2", "secondary-fixed-dim": "#b9ccb5", "surface-dim": "#d6dccf", "error-container": "#ffdad6", "on-background": "#181d15", "on-primary": "#ffffff", "surface-container-low": "#f0f6e8", "primary-fixed": "#b1f3ab", "outline": "#71796e", "primary": "#13501a", "tertiary-fixed-dim": "#ffb876", "surface-bright": "#f6fbee", "surface-container-highest": "#dfe4d7", "tertiary-fixed": "#ffdcc0", "on-error": "#ffffff", "on-secondary": "#ffffff", "inverse-on-surface": "#edf3e5", "on-surface": "#181d15", "surface-variant": "#dfe4d7", "on-tertiary-fixed-variant": "#6b3b00", "inverse-primary": "#96d691", "secondary": "#526350", "on-primary-fixed-variant": "#15521c", "surface-container": "#eaf0e2", "on-error-container": "#93000a", "on-secondary-container": "#566754", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#3b4b39", "tertiary-container": "#8b4e00", "tertiary": "#693a00", "on-tertiary-fixed": "#2d1600", "secondary-container": "#d2e5cd", "on-primary-container": "#a5e69f", "primary-container": "#2e6930", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#002204", "on-surface-variant": "#41493e", "surface": "#f6fbee" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "gutter-tablet": "1.5rem", "space-md": "1rem", "gutter-desktop": "1.5rem", "margin-desktop": "3rem", "gutter": "1rem", "margin": "1rem", "space-xl": "2rem", "space-xs": "0.25rem" }, "fontFamily": { "display-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "title-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"] }, "fontSize": { "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "0px", "fontWeight": "700"}], "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "0px", "fontWeight": "700"}], "title-lg": ["18px", {"lineHeight": "24px", "letterSpacing": "0px", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0px", "fontWeight": "700"}], "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "400"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.4px", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0px", "fontWeight": "600"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "600"}], "title-md": ["16px", {"lineHeight": "22px", "letterSpacing": "0.15px", "fontWeight": "600"}], "title-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Hearth Chores Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1XVObHj_qjja9HukxPg9nHWzsb7qSAkCGivP5MB0fXFxJPL4sd19C7mb2K5jKVObAxIg108toV0jXm5TeuVzj7fHkI93KO_pinhGnuEU6xTDvnCrvFVE614IPrYsIOZVWByPN8edElmUPO3kBRI73dzsG1u4pzrOTr7U9t3YM1nYtKQUhtas64zhell1Lkrf1RUp5oAIRxeg0Txx_PbyOJFpYxPog6XFcsMje8kTaaJMRVit4H7-JOyl44v"/><div class="flex flex-col min-w-0"><span class="text-label-sm font-label-sm text-secondary truncate">Hearth Family</span><h1 class="text-title-md font-title-md text-on-surface truncate leading-tight">Family</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button class="w-11 h-11 flex items-center justify-center rounded-full text-secondary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="p-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5CN5i2nPd34QvRMdeAQkxMqgcFO4OXlRIxJQSy3GEP8s4ZwpBzuiPkOY6Lm8AYQxNpkt-ppEiqz2N2yQ8vR9OTP-hAnYAde59hPTO-P7dlMQWrWP1XBLMBDbsEx2bbnKhAPyRIu_hU-pkdbaHY7OCw4PFGSjGNNPsCH02kho5ag9NhpPXTDmGsn9bqOgAFjAuGflzgMJrBgofzHBXIKlMzzbszNtZrTMf4gyKkNi02uwrW4Y7IYbE6g"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Interactive Household Member Selector Scroll Row -->
+<div class="w-full overflow-x-auto py-space-sm px-margin flex items-center gap-space-sm no-scrollbar">
+<!-- Everyone (Active) -->
+<button class="member-tab flex items-center gap-space-xs bg-primary text-on-primary py-2 px-4 rounded-full shrink-0 shadow-sm transition-all" data-member="Everyone">
+<span class="material-symbols-outlined text-[18px]">family_restroom</span>
+<span class="font-label-lg text-label-lg">Everyone</span>
+</button>
+<!-- Maya -->
+<button class="member-tab flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:bg-surface-container-high py-2 px-4 rounded-full shrink-0 transition-all" data-member="Maya">
+<div class="w-6 h-6 rounded-full overflow-hidden shrink-0 bg-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="Close up joyful warm portrait of a 10 year old girl with braided hair smiling outdoors in soft natural sunlight, organic earth tones and soft focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcE3EmWNH_wNxy52Jz7kpCbHDdZDZC5Pqa_a0VpMtUEoW4fUPVCEVp70kEAKNwvNKY2BIwi_D3nC6Z7yf9GKEG42dYmLhmMGWDIKUyT7DLJJss4DeoWNfZDJ96197jy5ukIYPu60bWfmP_sxUuSMKBdhuyiXUDA9H3HdK0DHBrF1S9qcg3_VxTnVgO6WC5e-YBqBGp4nPnylgUeCtfuB5uePTm1QeTfNvaNJR-tm9L9LZx3usuldA9IQ"/>
+</div>
+<span class="font-label-lg text-label-lg">Maya (10)</span>
+</button>
+<!-- Leo -->
+<button class="member-tab flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:bg-surface-container-high py-2 px-4 rounded-full shrink-0 transition-all" data-member="Leo">
+<div class="w-6 h-6 rounded-full overflow-hidden shrink-0 bg-tertiary-fixed">
+<img class="w-full h-full object-cover" data-alt="Warm studio photo portrait of a 7 year old energetic boy with playful grin wearing a sage green knitted jumper." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCCTF3rapPoxk8MyYX_xG5jMJ-w5u0atloYjfcWKuKRT-aIB8XwLQ869gQmWBpVIa3GVL43h8WZR1cj-RnG4MFrQrTlCb6SA4ORqZr-HWzSzNny-3Rj9NmyhSalB-zza6XdlW1si75u2htzKiv2tXJs2gE96PhylaQtDoFPAQe8Qi9c6Uv8_hRYH-Rus7SEXhCo_LfzJ2dTMndcFLdweOHYQBuRhobrHrh01q9XRrUtoQLFWvduu5F0Q"/>
+</div>
+<span class="font-label-lg text-label-lg">Leo (7)</span>
+</button>
+<!-- Mom -->
+<button class="member-tab flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:bg-surface-container-high py-2 px-4 rounded-full shrink-0 transition-all" data-member="Mom">
+<div class="w-6 h-6 rounded-full overflow-hidden shrink-0 bg-secondary-container">
+<img class="w-full h-full object-cover" data-alt="Natural candid portrait of Mom Sarah smiling gently in a bright kitchen with warm organic wooden decor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw0zxBelxr5j1twif0u7E_RmrjnTjS-vts6xLWZfT7nJETlWMDW83GVhtXhlDGUd-7buij57FMEs4CH1B3cy9g9mxIka6WzNLbjNJp6vL7G6HGLKgGl8wnRaXHk0_akNJ2vNltttJ5Dex_5ebH0XJHLGQ7BYSEsOSdD-Eg_qOtxQ6hhcjCHttXNuw2kclek5SkUPvsiTO8EBi5XGi7heMGj1CrbWvQMuq0DrzkRBy_s9NPPLDXMnaMIw"/>
+</div>
+<span class="font-label-lg text-label-lg">Mom (Sarah)</span>
+</button>
+<!-- Dad -->
+<button class="member-tab flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:bg-surface-container-high py-2 px-4 rounded-full shrink-0 transition-all" data-member="Dad">
+<div class="w-6 h-6 rounded-full overflow-hidden shrink-0 bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="Candid portrait of Dad David with soft beard and warm smiling expression wearing casual home attire in gentle daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8bGRhW6vrfCteCEQbqQtCFSkR0Xa_OvpedlsJJqMMwnSW9r9LOosYnP5K5tbzTjqhH56-HcO_K8NqqjIFxJps5P1WHxPE_GoolM4netUfpb2BtGRe2fWAPfTo2H_6tq4uVlb_lSd8gYWShrJ6A3vkhbejPzVnslAzMCZRoUFdxEDemVXFFJevQY8UduLqmdJgC9bT6vdxQOXI2PyqLZI5_5wpAlL4YURw5n5Fnkm_NIuK3pTNPVSn2w"/>
+</div>
+<span class="font-label-lg text-label-lg">Dad (David)</span>
+</button>
+</div>
+<!-- Main Content Stack -->
+<div class="flex flex-col gap-space-md px-margin mt-space-xs">
+<!-- Member Overview Highlight Card -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md relative overflow-hidden">
+<!-- Top Row: Points & Streak -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Weekly Sanctuary Score</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">340</span>
+<span class="font-title-sm text-title-sm text-outline">/ 450 pts</span>
+</div>
+</div>
+<!-- Streak Pill -->
+<div class="flex items-center gap-1.5 bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1.5 rounded-full shrink-0">
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm font-bold">5 Days Streak</span>
+</div>
+</div>
+<!-- Active Goal Progress Banner -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-xs text-label-sm text-secondary truncate">Active Reward Goal</span>
+<h2 class="font-title-sm text-title-sm text-on-surface truncate">Roller Skating Outing</h2>
+</div>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold shrink-0">75%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 75%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm text-outline mt-0.5">
+<span>110 pts needed</span>
+<span class="text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> 4 tasks left
+          </span>
+</div>
+</div>
+</div>
+<!-- Category Progress Breakdown -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface">Category Rhythms</h3>
+<span class="font-label-md text-label-md text-secondary">4 Zones</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Card 1: Bedroom & Living -->
+<div class="bg-surface-container rounded-DEFAULT p-space-md flex flex-col justify-between h-32">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">bed</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">85%</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-title-sm text-title-sm text-on-surface leading-tight">Bedroom &amp; Living</span>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: Pet Care (100% completed) -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary px-2 py-0.5 rounded-full flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">check</span> Done
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-title-sm text-title-sm text-on-surface leading-tight">Pet Care</span>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: Kitchen & Dining -->
+<div class="bg-surface-container rounded-DEFAULT p-space-md flex flex-col justify-between h-32">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">60%</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-title-sm text-title-sm text-on-surface leading-tight">Kitchen &amp; Dining</span>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 60%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 4: School & Routine -->
+<div class="bg-surface-container rounded-DEFAULT p-space-md flex flex-col justify-between h-32">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">backpack</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">90%</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-title-sm text-title-sm text-on-surface leading-tight">School Routine</span>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 90%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Weekly Chore Heatmap / Bar Distribution -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface">Weekly Rhythm</h3>
+<span class="font-body-sm text-body-sm text-secondary">38 total routines completed</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-highest px-2.5 py-1 rounded-full text-secondary">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-sm text-label-sm">+14% vs last wk</span>
+</div>
+</div>
+<!-- Minimalist Sage Weekly Bar Chart -->
+<div class="flex items-end justify-between h-32 pt-space-sm px-space-xs">
+<!-- Mon -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-outline opacity-0 group-hover:opacity-100 transition-opacity">5</span>
+<div class="w-6 bg-secondary-fixed hover:bg-primary-fixed-dim rounded-t-md transition-all duration-300" style="height: 52px;"></div>
+<span class="font-label-sm text-label-sm text-secondary">M</span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-outline opacity-0 group-hover:opacity-100 transition-opacity">7</span>
+<div class="w-6 bg-secondary-fixed hover:bg-primary-fixed-dim rounded-t-md transition-all duration-300" style="height: 70px;"></div>
+<span class="font-label-sm text-label-sm text-secondary">T</span>
+</div>
+<!-- Wed -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-outline opacity-0 group-hover:opacity-100 transition-opacity">6</span>
+<div class="w-6 bg-secondary-fixed hover:bg-primary-fixed-dim rounded-t-md transition-all duration-300" style="height: 60px;"></div>
+<span class="font-label-sm text-label-sm text-secondary">W</span>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-outline opacity-0 group-hover:opacity-100 transition-opacity">8</span>
+<div class="w-6 bg-secondary-fixed hover:bg-primary-fixed-dim rounded-t-md transition-all duration-300" style="height: 82px;"></div>
+<span class="font-label-sm text-label-sm text-secondary">T</span>
+</div>
+<!-- Fri (Today - Active) -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-primary font-bold">9</span>
+<div class="w-6 bg-primary rounded-t-md shadow-sm transition-all duration-300" style="height: 94px;"></div>
+<span class="font-label-sm text-label-sm text-primary font-bold">F</span>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-outline opacity-0 group-hover:opacity-100 transition-opacity">3</span>
+<div class="w-6 bg-surface-container-highest rounded-t-md transition-all duration-300" style="height: 30px;"></div>
+<span class="font-label-sm text-label-sm text-outline">S</span>
+</div>
+<!-- Sun -->
+<div class="flex flex-col items-center gap-1.5 flex-1 group">
+<span class="font-label-sm text-label-sm text-outline opacity-0 group-hover:opacity-100 transition-opacity">0</span>
+<div class="w-6 bg-surface-container-highest rounded-t-md transition-all duration-300" style="height: 8px;"></div>
+<span class="font-label-sm text-label-sm text-outline">S</span>
+</div>
+</div>
+</div>
+<!-- Parent Verification / Pending Approval Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">Awaiting Sign-off</h3>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">2 new</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">Review all</button>
+</div>
+<!-- Pending Card 1: Leo - Fish Tank -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-sm transition-all duration-300" id="pending-leo">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold text-label-sm">
+              L
+            </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Leo cleaned the fish tank</span>
+<span class="font-body-sm text-body-sm text-secondary">Today, 3:15 PM • <span class="text-tertiary font-semibold">+30 pts</span></span>
+</div>
+</div>
+</div>
+<!-- Task Preview & Actions -->
+<div class="flex items-center gap-space-sm bg-surface-container-lowest p-2 rounded-DEFAULT">
+<div class="w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A clean brightly lit domestic glass freshwater aquarium with swimming neon tetra fish and green live aquatic plants, warm ambient room light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5eFSqQ2zbhx_BQ1LqqfsyrPtGy1Ovizze9J9yYnPrUkeGS30UT23qLnu6ipgpidxqnmQCq5Zdftb_JdI1r0So-m_Xj0duDEEVX0tW3AXlTF8gxLGB01jh3TH1rTY3cdk-Iv2wdQjUjMF7mdd8xvzhNloiecmcOESyUTRAwQ-jrKPydkfM30Hz6ODMa5HdPP0fvFzauYILLpjYqtanfVrxnDHVdrUDclEQ9L-f1DTreGKuyHUX6nsQnA"/>
+<div class="absolute bottom-1 right-1 bg-inverse-surface/75 text-inverse-on-surface rounded px-1 text-[10px] flex items-center">
+<span class="material-symbols-outlined text-[10px]">photo_camera</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0 pr-1">
+<span class="font-label-sm text-label-sm text-on-surface line-clamp-1 italic">"Gave Bubbles fresh flakes &amp; rinsed filter"</span>
+<span class="font-body-sm text-body-sm text-outline text-[11px]">Tap photo to expand</span>
+</div>
+<div class="flex flex-col gap-1 shrink-0">
+<button class="bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container text-label-sm font-label-sm px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" onclick="approveChore('pending-leo')">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Approve</span>
+</button>
+<button class="bg-surface-container text-secondary text-label-sm font-label-sm px-3 py-1 rounded-full text-center hover:bg-surface-container-high transition-colors">
+              View
+            </button>
+</div>
+</div>
+</div>
+<!-- Pending Card 2: Maya - Linens -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-sm transition-all duration-300" id="pending-maya">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold text-label-sm">
+              M
+            </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface">Maya folded guest linens</span>
+<span class="font-body-sm text-body-sm text-secondary">Today, 1:40 PM • <span class="text-tertiary font-semibold">+25 pts</span></span>
+</div>
+</div>
+</div>
+<!-- Task Preview & Actions -->
+<div class="flex items-center gap-space-sm bg-surface-container-lowest p-2 rounded-DEFAULT">
+<div class="w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Neatly stacked crisp pastel linen towels and blankets in a wicker basket on a wooden bench in a serene sunlit hallway." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGDkGPV6-hrRtma5cKO6UtD_hKxBs6lPzM5YrEd_HYD6Y-IB41W5SZswMTHC_FX6AzZTPiwtjIbKHgl3Ppvpt6mjgibQA8oHmw1XvSz7iW9wJSDvbpdNdL6mmFVRGx6q2_QbINCqzpELXbbHzB1aHj8U3pEYGlgguTTyTM-Tp0XRBw2OzIPFEDr_3QFagnkUKiosiRdahSHjZ7Tzn5ooZmaQOMG4UzFtP36Wc2r7W8WR0AX_HFvipc_A"/>
+<div class="absolute bottom-1 right-1 bg-inverse-surface/75 text-inverse-on-surface rounded px-1 text-[10px] flex items-center">
+<span class="material-symbols-outlined text-[10px]">photo_camera</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0 pr-1">
+<span class="font-label-sm text-label-sm text-on-surface line-clamp-1 italic">"Stacked by color in the cupboard!"</span>
+<span class="font-body-sm text-body-sm text-outline text-[11px]">Tap photo to expand</span>
+</div>
+<div class="flex flex-col gap-1 shrink-0">
+<button class="bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container text-label-sm font-label-sm px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors" onclick="approveChore('pending-maya')">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Approve</span>
+</button>
+<button class="bg-surface-container text-secondary text-label-sm font-label-sm px-3 py-1 rounded-full text-center hover:bg-surface-container-high transition-colors">
+              View
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-incentive Encouragement Banner -->
+<div class="bg-secondary-container text-on-secondary-container rounded-lg p-space-md flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">energy_savings_leaf</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm font-bold">Terrific rhythm today!</span>
+<span class="font-body-sm text-body-sm text-on-secondary-container/85">The Hearth has reached 88% of daily goals before sunset.</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Tab Switching Micro-interaction
+  const memberTabs = document.querySelectorAll('.member-tab');
+  memberTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      memberTabs.forEach(t => {
+        t.classList.remove('bg-primary', 'text-on-primary');
+        t.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      tab.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      tab.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Approval interaction
+  function approveChore(cardId) {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+    
+    // Animate and mark approved
+    card.classList.add('scale-95', 'opacity-60');
+    setTimeout(() => {
+      card.innerHTML = `
+        <div class="flex items-center justify-between py-2 text-primary">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+            <span class="font-label-md text-label-md font-bold">Chore Approved & Points Awarded!</span>
+          </div>
+          <span class="text-tertiary font-bold text-label-sm">+pts recorded</span>
+        </div>
+      `;
+      card.classList.remove('scale-95', 'opacity-60');
+      card.classList.add('bg-secondary-fixed/50');
+    }, 250);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="[&amp;_.nav-pill]:bg-secondary-container [&amp;_.nav-pill]:text-on-secondary-fixed text-primary font-bold"><div class="flex items-center justify-around h-20 px-space-xs"><a class="group flex flex-col items-center justify-center flex-1 h-14 min-w-[48px] text-on-surface-variant hover:text-on-surface transition-all" data-path="today" href="#"><div class="nav-pill w-16 h-8 rounded-full flex items-center justify-center transition-colors mb-space-xs"><span class="material-symbols-outlined text-[22px]">task_alt</span></div><span class="text-label-sm font-label-sm leading-none">Today</span></a><a aria-current="page" class="group flex flex-col items-center justify-center flex-1 h-14 min-w-[48px] transition-all [&amp;_.nav-pill]:bg-secondary-container [&amp;_.nav-pill]:text-on-secondary-fixed text-primary font-bold" data-path="family" href="#"><div class="nav-pill w-16 h-8 rounded-full flex items-center justify-center transition-colors mb-space-xs"><span class="material-symbols-outlined text-[22px]">group</span></div><span class="text-label-sm font-label-sm leading-none">Family</span></a><a class="group flex flex-col items-center justify-center flex-1 h-14 min-w-[48px] text-on-surface-variant hover:text-on-surface transition-all" data-path="tasks" href="#"><div class="nav-pill w-16 h-8 rounded-full flex items-center justify-center transition-colors mb-space-xs"><span class="material-symbols-outlined text-[22px]">checklist_rtl</span></div><span class="text-label-sm font-label-sm leading-none">Tasks</span></a><a class="group flex flex-col items-center justify-center flex-1 h-14 min-w-[48px] text-on-surface-variant hover:text-on-surface transition-all" data-path="settings" href="#"><div class="nav-pill w-16 h-8 rounded-full flex items-center justify-center transition-colors mb-space-xs"><span class="material-symbols-outlined text-[22px]">settings</span></div><span class="text-label-sm font-label-sm leading-none">Settings</span></a></div></nav></body></html>
